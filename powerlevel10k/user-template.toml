@@ -1,0 +1,7 @@
+# add this to ~/.config/noctalia/user-templates.toml
+
+[templates.powerlevel10k]
+input_path = "~/p10k-noctalia.template.zsh"
+output_path = "~/p10k-noctalia.zsh"
+post_hook = "~/.local/bin/p10k-noctalia-reload"
+

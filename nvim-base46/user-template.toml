@@ -1,0 +1,6 @@
+# you may need to create ~/.config/nvim/lua/themes/ directory
+[templates.nvim-base16]
+input_path = "~/.config/nvim/lua/noctalia-template.lua"
+output_path = "~/.config/nvim/lua/themes/noctalia.lua"
+post_hook = 'pkill -SIGUSR1 nvim'
+

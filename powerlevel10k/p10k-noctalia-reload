@@ -1,0 +1,29 @@
+#!/usr/bin/env bash
+
+# Add this to ~/.local/bin/p10k-noctalia-reload with +x permissions or whatever directory you want,
+# but then you will need to change hook in noctalia template
+
+set -u
+
+dir="${XDG_RUNTIME_DIR:-/tmp}/p10k-noctalia-zsh-${UID:-$(id -u)}"
+
+[ -d "$dir" ] || exit 0
+
+for file in "$dir"/*; do
+  [ -e "$file" ] || continue
+
+  pid="${file##*/}"
+
+  case "$pid" in
+    ''|*[!0-9]*)
+      rm -f -- "$file"
+      continue
+      ;;
+  esac
+
+  if kill -0 "$pid" 2>/dev/null; then
+    kill -USR1 "$pid" 2>/dev/null || true
+  else
+    rm -f -- "$file"
+  fi
+done
